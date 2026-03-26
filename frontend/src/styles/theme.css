@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root[data-theme="autumn"] {
+  /* Autumn Dusk / Halloween Archive */
+  --color-gothic-bg: #1c1715;
+  --color-gothic-panel: #141110;
+  --color-gothic-walnut: #32261e;
+  --color-gothic-parchment: #f3ead8;
+  --color-gothic-bronze: #8b6f42;
+  --color-gothic-amber: #d97736;
+  --color-gothic-accent: #6b3e23;
+  --color-gothic-glow: rgba(217, 119, 54, 0.15);
+}
+
+:root[data-theme="winter"] {
+  /* Christmas Night / Winter Archive */
+  --color-gothic-bg: #080a0f;
+  --color-gothic-panel: #0b101c;
+  --color-gothic-walnut: #141e15;
+  --color-gothic-parchment: #efe4cf;
+  --color-gothic-bronze: #c89b55;
+  --color-gothic-amber: #7c2d2d; /* Faded cranberry */
+  --color-gothic-accent: #1e2d24; /* Dark evergreen */
+  --color-gothic-glow: rgba(200, 155, 85, 0.15);
+}
+
+@theme {
+  --color-bg: var(--color-gothic-bg);
+  --color-panel: var(--color-gothic-panel);
+  --color-walnut: var(--color-gothic-walnut);
+  --color-parchment: var(--color-gothic-parchment);
+  --color-bronze: var(--color-gothic-bronze);
+  --color-amber: var(--color-gothic-amber);
+  --color-accent: var(--color-gothic-accent);
+  --font-serif: "Playfair Display", "Cinzel", "Georgia", serif;
+  --font-sans: "Inter", "Outfit", "Segoe UI", sans-serif;
+  
+  --animate-drift: drift 20s infinite linear;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: 100% 100%; }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+  color: var(--color-bronze);
+}
+
+/* Archival Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-walnut);
+  border-radius: 0;
+  border: 1px solid var(--color-bronze);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bronze);
+}
+
+/* Textures & Overlays */
+.texture-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+.archival-card {
+  background: var(--color-panel);
+  border: 1px solid var(--color-walnut);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 10px 30px -15px rgba(0,0,0,0.5);
+}
+
+.archival-card:hover {
+  border-color: var(--color-amber);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px var(--color-gothic-glow);
+}
+
+.archive-seal {
+  width: 12px;
+  height: 12px;
+  background: var(--color-amber);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-amber);
+}
